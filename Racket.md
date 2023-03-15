@@ -18,6 +18,10 @@ The syntax of a Racket program is defined by
 
 The expand pass recursively processes a syntax object to produce a complete parse of the program. Binding information in a syntax object drives the expansion process, and when the expansion process encounters a binding form, it extends syntax objects for sub-expressions with new binding information.
 
+lambda
+equality
+iteration
+arithmetic
 
 # Data Structures 
 
