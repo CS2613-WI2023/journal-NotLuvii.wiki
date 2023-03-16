@@ -221,9 +221,115 @@ Returns the the quotient when you divide z/w
 
 # Data Structures 
 
+Two of the biggest data structures are pairs and lists. A pair combines exactly two values. The first value is accessed with the car procedure, and the second value is accessed with the cdr procedure. Pairs are not mutable .
+
+A list is recursively defined: it is either the constant null, or it is a pair whose second value is a list.
+A list can be used as a single-valued sequence. The elements of the list serve as elements of the sequence. See also in-list.
+
+## Pairs
+
+```
+(pair? v) → boolean?
+v : any/c
+```
+Returns #t if v is a pair, #f otherwise.
+
+***
+
+```
+(cons a d) → pair?
+a : any/c
+d : any/c
+```
+
+Returns a newly allocated pair whose first element is a and second element is d.
+
+***
+
+```
+(car p) → any/c
+p : pair?
+```
+
+Returns the first element of the pair p.
+
+```
+(cdr p) → any/c
+p : pair?
+```
+Returns the second element of the pair p.
+
+## List
+
+```
+(list? v) → boolean?
+v : any/c
+```
+
+Returns #t if v is a list: either the empty list, or a pair whose second element is a list. This procedure effectively takes constant time due to internal caching (so that any necessary traversals of pairs can in principle count as an extra cost of allocating the pairs).
+
+***
+
+```
+(list v) → list?
+v : any/c
+```
+Returns a newly allocated list containing the vs as its elements.
+
+***
+```
+(length lst) → exact-nonnegative-integer?
+lst : list?
+```
+Returns the number of elements in lst. This function takes time proportional to that length.
+
+***
+
+```
+(reverse lst) → list?
+lst : list?
+```
+Returns a list that has the same elements as lst, but in reverse order.
+This function takes time proportional to the length of lst.
 
 # Supported Paradigms
 
+Racket is a general purpose, multi-paradigm programming language. Some of the most popular paradigms supported by racket are:
+* Object Oriented Paradigm
+
+* Functional Programming Paradigm
+
+* Reflective Programming Paradigm
+
+* Modular Programming Paradigm
+
+## Object Oriented Paradigm
+
+Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which can contain data and code. The data is in the form of fields (often known as attributes or properties), and the code is in the form of procedures (often known as methods).
+
+A common feature of objects is that procedures (or methods) are attached to them and can access and modify the object's data fields. In this brand of OOP, there is usually a special name such as this or self used to refer to the current object. In OOP, computer programs are designed by making them out of objects that interact with one another. OOP languages are diverse, but the most popular ones are class-based, meaning that objects are instances of classes.
+
+[Source](https://en.wikipedia.org/wiki/Object-oriented_programming)
+
+## Functional Programming Paradigm
+
+Functional programming is a programming paradigm where programs are constructed by applying and composing [functions]. It is a declarative programming paradigm in which function definitions are trees of expressions that map values to other values, rather than a sequence of imperative statements which update the running state of the program.
+
+In functional programming, functions are treated as first-class citizens, meaning that they can be bound to names (including local), passed as arguments, and returned from other functions, just as any other data type can. This allows programs to be written in a declarative style, where small functions are combined in a modular manner.
+
+[Source](https://en.wikipedia.org/wiki/Functional_programming)
+
+## Reflective Programming Paradigm
+
+Reflective programming or reflection is the ability of a process to examine, introspect, and modify its own structure and behavior.
+
+[Source](https://en.wikipedia.org/wiki/Reflective_programming)
+
+## Modular Programming Paradigm
+
+Modular programming is a software design technique that emphasizes separating the functionality of a program into independent, interchangeable modules, such that each contains everything necessary to execute only one aspect of the desired functionality.
+
+[Source](https://en.wikipedia.org/wiki/Modular_programming)
 
 # Under The Hood
 ## Code Expansion
@@ -246,3 +352,5 @@ Another reason why I enjoyed Racket was that it was different from other languag
 One thing I disliked about Racket is the unintuitive arithmetic. A person would expect something such as simple addition to be 1+1, but in racket it is (+ 1 1). It took several hours for me to get used to writing arithmetic like this. Another thing I didnt like is the different ways to call a method. For example, if you want to call a print statement in Java/Python, it would be something along the lines of print(<message>), but in racket it is (print <message>). It is a small thing, but for someone who was used to opening the parenthesis after the function name, it took some time to start opening it before every function.
 
 Racket also does not have a lot of resources online (compared to other bigger languages), which caused another interesting challenge of figuring it out as I write the program.
+
+![image](https://user-images.githubusercontent.com/97616336/225485910-5c143dde-59e3-48d4-9365-34d4b4af6f99.png)
