@@ -354,3 +354,9 @@ One thing I disliked about Racket is the unintuitive arithmetic. A person would 
 Racket also does not have a lot of resources online (compared to other bigger languages), which caused another interesting challenge of figuring it out as I write the program.
 
 ![image](https://user-images.githubusercontent.com/97616336/225485910-5c143dde-59e3-48d4-9365-34d4b4af6f99.png)
+
+[Source for image](https://www.reddit.com/r/ProgrammerHumor/comments/z7fro5/me_explaining_what_i_learned_on_the_first_day_of/)
+
+
+
+[Source for data](https://docs.racket-lang.org/)
