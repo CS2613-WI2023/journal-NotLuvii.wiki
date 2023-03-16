@@ -18,10 +18,206 @@ The syntax of a Racket program is defined by
 
 The expand pass recursively processes a syntax object to produce a complete parse of the program. Binding information in a syntax object drives the expansion process, and when the expansion process encounters a binding form, it extends syntax objects for sub-expressions with new binding information.
 
-lambda
-equality
-iteration
-arithmetic
+## Lambda
+
+A lambda expression creates a function. In the simplest case, a lambda expression has the form
+```
+(lambda (arg-id ...)
+body ...+)
+```
+A lambda with n arg-ids accept n arguments.
+
+```
+> ((lambda (x) x) 1) 
+1
+> ((lambda (x y) (+ x y)) 1 2)
+3
+> ((lambda (x y) (+ x y)) 1) 1)
+arity mismatch;
+the expected number of arguments does not match the given
+number
+  expected: 2
+  given: 1
+```
+
+## Iteration
+
+The "for" family of syntactic forms support iteration over sequences. Lists, vectors, strings, byte strings, input ports, and hash tables can all be used as sequences, and constructors like in-range offer even more kinds of sequences.
+
+Variants of for accumulate iteration results in different ways, but they all have the same syntactic shape.
+
+The syntax for "for" is
+
+```
+(for ([id sequence-expr] ...)
+body ...+)
+```
+
+A for loop iterates through the sequence produced by the sequence-expr. For each element of the sequence, for binds the element to id, and then it evaluates the body for side effects.
+
+## Equality
+
+Racket supports two generic equality predicates, _eq?_ and _equal?_. The _equal?_ predicate follows the Racket semantics, extended to work with symbolic values. In particular, two values are _equal?_ only when they are _eq?_, unless a more permissive notion of _equal?_ is specified for a particular datatype.
+
+Some examples are given below
+
+```
+> (equal? 1 #t)
+#f
+> (equal? 1 1.0)
+#t
+> (equal? (list 1) (list 1.0))
+#t
+> (equal? (box 1) (box 1))
+#t
+> (equal? (list (box 1)) (list (box 1)))
+#t
+> (define-symbolic n integer?)
+> (equal? n 1)
+(= 1 n)
+> (equal? (box n) (box 1))
+(= 1 n)
+> (define-symbolic f g (~> integer? integer?))
+> (equal? f g) 
+#f
+> (eq? 1 #t)
+#f
+> (eq? 1 1.0)                ; equal? transparent solvable values.
+#t
+> (eq? (list 1) (list 1.0))  ; Transparent immutable values with eq? contents.
+#t
+> (eq? (box 1) (box 1))      ; But boxes are mutable, so eq? follows Racket,
+#f
+> (eq? (list (box 1)) (list (box 1)))
+#f
+> (define-symbolic n integer?)
+> (eq? n 1)
+(= 1 n)
+> (eq? (box n) (box 1))
+#f
+> (define-symbolic f g (~> integer? integer?))
+> (eq? f g)                  ; and procedures are opaque, so eq? follows Racket.
+#f
+> (eq? f f)
+#t
+```
+
+## Arithmetic
+
+Most Racket numeric operations work on any kind of number.
+
+```
+procedure(+ z ...) → number?
+z : number?
+```
+
+Returns the sum of the zs.
+Examples:
+```
+> (+ 1 2)
+3
+> (+ 1.0 2+3i 5)
+8.0+3.0i
+> (+)
+0
+```
+
+***
+
+```
+procedure(- z ...) → number?
+z : number?
+```
+
+Returns the difference of the zs.
+Examples:
+```
+> (- 5 3.0)
+2.0
+> (- 1)
+-1
+> (- 2+7i 1 3)
+-2+7i
+```
+
+***
+
+```
+procedure(* z ...) → number?
+z : number?
+```
+
+Returns the product of the zs.
+Examples:
+```
+> (* 2 3)
+6
+> (* 8.0 9)
+72.0
+> (* 1+2i 3+4i)
+-5+10i
+```
+***
+
+```
+procedure(/ z ...) → number?
+z : number?
+```
+
+Returns the divided value of the zs.
+Examples:
+```
+> (/ 3 4)
+3/4
+> (/ 81 3 3)
+9
+> (/ 10.0)
+0.1
+> (/ 1+2i 3+4i)
+11/25+2/25i
+```
+
+***
+
+```
+procedure(quotient z w) → number?
+z : number?
+```
+
+Returns the the quotient when you divide z/w
+
+***
+
+```
+procedure(remainder z w) → number?
+z : number?
+w : number?
+
+procedure(modulo z w) → number?
+z : number?
+w : number?
+```
+
+Returns the the remainder when you divide z/w
+
+***
+
+```
+procedure(max z ...) → number?
+z : number?
+```
+
+Returns the the maximum value
+
+***
+
+```
+procedure(min z ...) → number?
+z : number?
+```
+
+Returns the the quotient when you divide z/w
+***
 
 # Data Structures 
 
@@ -40,3 +236,13 @@ Before expanded code is evaluated, it is first compiled. A compiled form has ess
 Although individual read, expand, compile, and evaluate operations are available, the operations are often combined automatically. For example, the eval procedure takes a syntax object and expands it, compiles it, and evaluates it.
 
 # Personal opinions
+
+Overall, racket is not a beginner friendly language. I would not recommend beginner programmers to start with racket. Also, it is not used in the industry as much as some other languages (Java, JavaScript Python), so I would advice beginners to start with those languages as they are easy to learn.
+
+In my experience with Racket in the assignments, I have found out to be a beautiful language. Yes, there are a lot of parenthesis being used and sometimes that might get frustrating. But once you get over the hurdle of using the parenthesis in the right way, it becomes a lot easier.
+
+Another reason why I enjoyed Racket was that it was different from other languages that I was used to and forced me to get out of my comfort zone. This was a challenging language, and a rewarding one as well.
+
+One thing I disliked about Racket is the unintuitive arithmetic. A person would expect something such as simple addition to be 1+1, but in racket it is (+ 1 1). It took several hours for me to get used to writing arithmetic like this. Another thing I didnt like is the different ways to call a method. For example, if you want to call a print statement in Java/Python, it would be something along the lines of print(<message>), but in racket it is (print <message>). It is a small thing, but for someone who was used to opening the parenthesis after the function name, it took some time to start opening it before every function.
+
+Racket also does not have a lot of resources online (compared to other bigger languages), which caused another interesting challenge of figuring it out as I write the program.
