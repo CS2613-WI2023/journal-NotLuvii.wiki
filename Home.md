@@ -2,4 +2,4 @@
 ***
 # [Racket](https://github.com/CS2613-WI2023/journal-NotLuvii/wiki/Racket)
 ***
-#[Matlab](https://github.com/CS2613-WI2023/journal-NotLuvii/wiki/MatLab)
+# [Matlab](https://github.com/CS2613-WI2023/journal-NotLuvii/wiki/MatLab)
