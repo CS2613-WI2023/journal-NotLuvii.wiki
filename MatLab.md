@@ -2,7 +2,135 @@ ATLAB (an abbreviation of "MATrix LABoratory) is a proprietary multi-paradigm pr
 
 # Syntax and Semantics
 
+MATLAB environment behaves like a super-complex calculator. You can enter commands at the >> command prompt. MATLAB is an interpreted environment. In other words, you give a command and MATLAB executes it right away.
 
+```
+>> 5+5
+```
+
+If you press Enter, the result of the given question will be
+
+```
+>>> ans = 10
+```
+
+Here are a few more examples
+
+```
+>>
+>> sin(pi/2)
+>> ans = 1
+>> 
+>> 890*90
+>> ans = 80100
+>>
+>> 8^9
+>> ans = 134217728
+>>
+>> 9/0
+>> ans = Inf
+>>
+```
+
+## Variables
+
+Variables are defined using the assignment operator, =. MATLAB is a weakly typed programming language because types are implicitly converted. Variables can be assigned without declaring their type, except if they are to be treated as symbolic objects, and their type can change. Values can come from constants, from computation involving values of other variables, or from the output of a function.
+
+```
+>> x = 17
+x =
+ 17
+
+>> x = 'hat'
+x =
+hat
+
+>> x = [3*4, pi/2]
+x =
+   12.0000    1.5708
+
+>> y = 3*sin(x)
+y =
+   -1.6097    3.0000
+```
+
+## Vectors and Matrices
+
+A simple array can be defined using the colon syntax: initial:increment:terminator.
+
+```
+array = 1:2:9
+array =
+ 1 3 5 7 9
+```
+
+Here, a variable named array is defined which consists of the values 1, 3, 5, 7, and 9. The array starts at 1 (the initial value), increments with each step from the previous value by 2 (the increment value), and stops once it reaches, or is about to exceed 9 (the terminator value).
+
+The increment value can actually be left out of this syntax (along with one of the colons), to use a default value of 1.
+
+```
+array = 1:5
+array =
+ 1 2 3 4 5
+```
+
+Indexing is one-based, which is the usual convention for matrices in mathematics, unlike zero-based indexing commonly used in other programming languages such as C, C++, and Java.
+
+Matrices can be defined by separating the elements of a row with blank space or comma and using a semicolon to separate the rows. The list of elements should be surrounded by square brackets []. Parentheses () are used to access elements and subarrays (they are also used to denote a function argument list).
+
+```
+>> A = [16, 3, 2, 13  ; 5, 10, 11, 8 ; 9, 6, 7, 12 ; 4, 15, 14, 1]
+A =
+ 16  3  2 13
+  5 10 11  8
+  9  6  7 12
+  4 15 14  1
+
+>> A(2,3)
+ans =
+ 11
+```
+
+A square identity matrix of size n can be generated using the function eye, and matrices of any size with zeros or ones can be generated with the functions zeros and ones, respectively.
+
+```
+>> eye(3,3)
+ans =
+ 1 0 0
+ 0 1 0
+ 0 0 1
+
+>> zeros(2,3)
+ans =
+ 0 0 0
+ 0 0 0
+
+>> ones(2,3)
+ans =
+ 1 1 1
+ 1 1 1
+```
+
+Transposing a vector or a matrix is done either by the function transpose or by adding dot-prime after the matrix (without the dot, prime will perform conjugate transpose for complex arrays)
+
+```
+>> A = [1 ; 2],  B = A.', C = transpose(A)
+A =
+     1
+     2
+B =
+     1     2
+C =
+     1     2
+
+>> D = [0, 3 ; 1, 5], D.'
+D =
+     0     3
+     1     5
+ans =
+     0     1
+     3     5
+```
 
 # Data Structures 
 
