@@ -1,4 +1,4 @@
-*introduction*
+ATLAB (an abbreviation of "MATrix LABoratory) is a proprietary multi-paradigm programming language and numeric computing environment developed by MathWorks. MATLAB allows matrix manipulations, plotting of functions and data, implementation of algorithms, creation of user interfaces, and interfacing with programs written in other languages.
 
 # Syntax and Semantics
 
@@ -10,14 +10,14 @@
 
 # Supported Paradigms
 
-Racket is a general purpose, multi-paradigm programming language. Some of the most popular paradigms supported by racket are:
+MatLab is a multi-paradigm programming language. Some of the most popular paradigms supported by MatLab are:
 * Object Oriented Paradigm
 
 * Functional Programming Paradigm
 
-* Reflective Programming Paradigm
+* Imperative Programming Paradigm
 
-* Modular Programming Paradigm
+* Procedural Programming Paradigm
 
 ## Object Oriented Paradigm
 
@@ -35,20 +35,21 @@ In functional programming, functions are treated as first-class citizens, meanin
 
 [Source](https://en.wikipedia.org/wiki/Functional_programming)
 
-## Reflective Programming Paradigm
+## Imperative Programming Paradigm
 
-Reflective programming or reflection is the ability of a process to examine, introspect, and modify its own structure and behavior.
+Imperative programming is a programming paradigm that uses statements that change a program's state. An imperative program consists of commands for the computer to perform. Imperative programming focuses on describing how a program operates step by step, rather than on high-level descriptions of its expected results.
 
-[Source](https://en.wikipedia.org/wiki/Reflective_programming)
+[Source](https://en.wikipedia.org/wiki/Imperative_programming)
 
-## Modular Programming Paradigm
+## Procedural Programming Paradigm
 
-Modular programming is a software design technique that emphasizes separating the functionality of a program into independent, interchangeable modules, such that each contains everything necessary to execute only one aspect of the desired functionality.
+Procedural programming is a programming paradigm, derived from imperative programming based on the concept of the procedure call. Procedures are a type of routine or subroutine that simply contains a series of computational steps to be carried out. Any given procedure might be called at any point during a program's execution, including by other procedures or itself.
 
-[Source](https://en.wikipedia.org/wiki/Modular_programming)
+[Source](https://en.wikipedia.org/wiki/Procedural_programming)
 
 # Under The Hood
 
 
 # Personal opinions
 
+I always wondered what MatLab meant, and brushed it off as being another language name. While writing this journal, I learnt that it stood for MATrix LABoratory, and it made much more sense.
